@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Simple Glow: Beginner Skincare for India</title>
+<meta name="claude:search" content="A full-screen 3D skincare guide for beginners in India. Scrolling flies the camera through a cleanser, moisturiser, sunscreen and serum, then a routine builder suggests products by skin type with affiliate links to Amazon.in.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{--ink:#0b0b0c;--paper:#fff;--bg:#e6ebee;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;touch-action:pan-y;overflow-x:hidden}
+h1,h2{font-weight:800;letter-spacing:-.04em;line-height:.95;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#gl{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;z-index:-1;display:block}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border:0}
+.btn:hover{background:#333}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<style>
+header{position:fixed;inset:0 0 auto;z-index:5;background:rgba(11,11,12,.97);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 max(20px,4vw);height:60px}
+header b{font-size:20px;letter-spacing:-.03em;white-space:nowrap}header nav{display:flex;align-items:center;gap:22px}header a{text-decoration:none;font-size:15px}header a:hover{text-decoration:underline}
+header .cta{background:#fff;color:var(--ink);border-radius:99px;padding:8px 16px;font-weight:700;white-space:nowrap}
+@media(max-width:760px){header nav a:not(.cta){display:none}}
+</style>
+<header><b>Simple Glow</b><nav><a href="#cleanse">Cleanse</a><a href="#moisturise">Moisturise</a><a href="#protect">Protect</a><a href="#serum">Serum</a><a class="cta" href="#routine">Build my routine</a></nav></header>
+<style>
+.scene{min-height:135vh;padding:0 max(20px,4vw)}
+.in{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px;padding:84px 0 36px;max-width:min(560px,46vw)}
+h1{font-size:clamp(46px,7.4vw,112px)}.scene h2{font-size:clamp(44px,6.6vw,96px)}
+.lead{font-size:19px;max-width:38ch}.disc{font-size:14px;max-width:46ch}
+.picks{width:100%;max-width:440px;display:grid;gap:8px}
+.picks a,.row{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border-radius:14px;padding:14px 18px;text-decoration:none;transition:transform .2s}
+.picks a:hover{transform:translateX(6px)}
+.picks strong{display:block;line-height:1.25}.picks small{font-size:14px;color:#55555c}.picks i{font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
+@media(max-width:760px){.in{max-width:none;justify-content:flex-end;gap:14px;padding-bottom:24px}.lead{font-size:16px}
+.hero .in{justify-content:space-between}.scene h2{font-size:44px}.picks a{padding:11px 14px}}
+</style>
+<main>
+<section class="scene hero" id="top"><div class="in">
+<h1>Good skin starts with three steps.</h1>
+<div style="display:grid;gap:16px;justify-items:start"><p class="lead">A simple routine for Indian weather. Scroll to meet each step, or drag to spin the bottles.</p>
+<a class="btn" href="#routine">Build my routine</a>
+<p class="disc"><b>As an Amazon Associate I earn from qualifying purchases.</b> Buying through a link here costs you nothing extra.</p></div></div></section>
+<section class="scene" id="cleanse"><div class="in"><h2>Cleanse</h2><p class="lead">Wash gently, morning and night. If your face feels tight afterwards, switch to something milder.</p><div class="picks" data-p="cetaphil simple"></div></div></section>
+<section class="scene" id="moisturise"><div class="in"><h2>Moisturise</h2><p class="lead">Oily skin needs it too. Choose a light gel for oily skin and a cream for dry skin.</p><div class="picks" data-p="ponds cerave"></div></div></section>
+<section class="scene" id="protect"><div class="in"><h2>Protect</h2><p class="lead">Sunscreen every morning. Reapply when you're outdoors, even on cloudy days.</p><div class="picks" data-p="minspf aqua"></div></div></section>
+<section class="scene" id="serum"><div class="in"><h2>Then, maybe, a serum</h2><p class="lead">Optional. Wait until the three basics have felt comfortable for a few weeks.</p><div class="picks" data-p="niac"></div></div></section>
+<style>
+#routine{background:var(--ink);color:#fff;padding:clamp(72px,10vw,140px) max(20px,4vw) 48px;position:relative}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(32px,6vw,96px);max-width:1280px;margin:auto}.wrap>*{min-width:0}
+#routine h2{font-size:clamp(42px,5.6vw,80px)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 18px}.seg button{min-height:52px;padding:0 22px;border-radius:12px;border:0;background:#2a2a2e;color:#fff;font-weight:700}
+.seg button:hover{background:#3a3a40}.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#routine .picks{max-width:none;color:var(--ink)}
+.care{border-top:1px solid #38383d;margin:clamp(56px,7vw,96px) auto 0;padding-top:28px;max-width:1280px;color:#c4c4ca;font-size:15px;display:grid;gap:10px}.care p{max-width:80ch}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+</style>
+<section id="routine"><div class="wrap"><div><h2>What's your skin like?</h2><div class="seg"><button data-s="oily" aria-pressed="true">Oily</button><button data-s="dry" aria-pressed="false">Dry</button><button data-s="sensitive" aria-pressed="false">Sensitive</button></div><p id="advice" aria-live="polite"></p></div><div class="picks" id="out"></div></div>
+<div class="care"><p><b>Before you try anything new:</b> patch test for a few days, add one product at a time, and check the ingredients, expiry date and seller.</p><p>For acne, rashes or pigmentation that won't settle, see a dermatologist. This page is general information, not medical advice.</p><p>Picks are based on publicly available product information, not personal testing. The 3D bottles are illustrations, not the products linked. As an Amazon Associate I earn from qualifying purchases.</p></div></section>
+</main>
+<script>
+const TAG='yashikabhat00-21';
+const P={cetaphil:['Cetaphil Gentle Skin Cleanser','Mild, for dry or sensitive skin'],simple:['Simple Refreshing Facial Wash','Light gel with a fresh feel'],ponds:["Pond's Super Light Gel",'Light gel for oily skin'],cerave:['CeraVe Moisturising Cream','Richer cream with ceramides'],minspf:['Minimalist SPF 50 Sunscreen','Check the label for its PA rating'],aqua:['Aqualogica Sunscreen SPF 50','Lightweight, for daily use'],niac:['Minimalist 10% Niacinamide Serum','Often used for oily, uneven skin']};
+const card=k=>`<a href="https://www.amazon.in/s?k=${encodeURIComponent(P[k][0])}&tag=${TAG}" target="_blank" rel="sponsored nofollow noopener"><span><strong>${P[k][0]}</strong><small>${P[k][1]}</small></span><i>Amazon.in ↗</i></a>`;
+document.querySelectorAll('[data-p]').forEach(e=>e.innerHTML=e.dataset.p.split(' ').map(card).join(''));
+const R={oily:['A gel wash, a gel moisturiser and a light sunscreen. Add the serum later if you want it.',['simple','ponds','aqua','niac']],dry:['A mild cleanser and a richer cream, with sunscreen every morning.',['cetaphil','cerave','minspf']],sensitive:['Keep it to the basics, patch test everything and skip the serum for now.',['cetaphil','cerave','minspf']]};
+const pick=s=>{document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));advice.textContent=R[s][0];out.innerHTML=R[s][1].map(card).join('')};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>pick(b.dataset.s));pick('oily');
+</script>
+<script type="module">
+import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r=new T.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true});
+r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,60);cam.position.z=10;scene.background=new T.Color('#e6ebee');
+// studio softboxes, used as reflections
+{const s=new T.Scene();s.background=new T.Color(.55,.56,.58);
+const box=(w,h,x,y,z,i)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(i,i,i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
+box(3,9,-7,2,3,9);box(1.4,9,7,1,3,7);box(9,4,0,8,0,6);box(3,8,4,0,-8,3);box(2,9,-4,0,-8,.02);box(1.2,9,3.6,0,8,.05);
+const g=new T.PMREMGenerator(r);scene.environment=g.fromScene(s,.025).texture}
+const sun=new T.DirectionalLight('#fff',1.6);sun.position.set(-4,6,6);scene.add(sun);
+const M=(c,o={})=>new T.MeshPhysicalMaterial({color:c,roughness:.28,clearcoat:1,clearcoatRoughness:.08,...o});
+const glass=(c,o={})=>new T.MeshPhysicalMaterial({color:c,roughness:.04,transmission:1,thickness:.7,ior:1.42,attenuationColor:new T.Color(c),attenuationDistance:1.1,...o});
+// rounded turned profile: list of [radius, y, cornerRadius]
+function turn(pts,mat){const v=[];pts.forEach((p,i)=>{const c=p[2]||0;if(!c||!i||i===pts.length-1){v.push(new T.Vector2(p[0],p[1]));return}
+ const P0=new T.Vector2(p[0],p[1]),a=new T.Vector2(...pts[i-1].slice(0,2)).sub(P0).setLength(c).add(P0),b=new T.Vector2(...pts[i+1].slice(0,2)).sub(P0).setLength(c).add(P0);
+ new T.QuadraticBezierCurve(a,P0,b).getPoints(10).forEach(q=>v.push(q))});
+ return new T.Mesh(new T.LatheGeometry(v,96),mat)}
+function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
+const F='"Schibsted Grotesk",system-ui,sans-serif';
+function label(word,sub,rad,h,arc,ink){const W=1024,H=Math.round(1024*h/(rad*arc));const t=tex(W,H,(x)=>{x.fillStyle=ink;x.textBaseline='alphabetic';let s=230;x.font=`800 ${s}px ${F}`;s*=Math.min(1,900/x.measureText(word).width);x.font=`800 ${s}px ${F}`;x.fillText(word,50,H*.55);x.font=`500 62px ${F}`;x.fillText(sub,56,H*.55+95)});
+ return new T.Mesh(new T.CylinderGeometry(rad,rad,h,64,1,true,-arc/2,arc),new T.MeshStandardMaterial({map:t,transparent:true,roughness:.5,depthWrite:false}))}
+await Promise.race([document.fonts.load(`800 40px ${F}`),new Promise(f=>setTimeout(f,1500))]).catch(()=>{});
+const objs=[],add=()=>{const g=new T.Group(),b=new T.Group();g.add(b);scene.add(g);objs.push(g);g.userData.b=b;return b};
+const white=M('#f7f7f5'),chrome=new T.MeshStandardMaterial({color:'#e8e8ec',metalness:1,roughness:.12});
+let lid;
+{// cleanser pump bottle
+const b=add();b.add(turn([[0,-1.3],[.62,-1.3,.12],[.62,.62,.34],[.2,.78,.06],[.2,.95],[0,.95]],glass('#7cc4e4')));
+b.add(turn([[0,-1.2],[.53,-1.2,.1],[.53,.3],[0,.3]],M('#58b2dc',{roughness:.2})));
+const c=turn([[0,.84],[.27,.84,.03],[.27,1.1,.05],[.1,1.12],[.1,1.36],[0,1.36]],chrome);b.add(c);
+const h=turn([[0,1.34],[.25,1.34,.04],[.25,1.52,.06],[0,1.54]],white);b.add(h);
+const n=new T.Mesh(new T.CapsuleGeometry(.075,.46,8,24),white);n.rotation.z=Math.PI/2-.12;n.position.set(-.36,1.42,0);b.add(n);
+const l=label('Cleanse','Step 1',.635,1.1,2,'#06202c');l.position.y=-.4;b.add(l)}
+{// cream jar with swirl
+const b=add();b.add(turn([[0,-.62],[.92,-.62,.2],[.92,.3,.14],[.8,.36],[.76,.36],[.76,.1],[0,.1]],M('#ef8fa6',{roughness:.12})));
+const s=[];for(let i=0;i<=60;i++){const t=i/60;s.push(new T.Vector2(.77*(1-t)+.001,.2+.34*Math.pow(t,1.5)+.035*Math.sin(t*20)*(1-t)))}
+const cream=new T.Mesh(new T.LatheGeometry(s,96),M('#fffaf5',{roughness:.42,clearcoat:.5}));
+const pos=cream.geometry.attributes.position;for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i),q=Math.hypot(x,z);pos.setY(i,pos.getY(i)+.035*Math.sin(Math.atan2(x,z)*2+q*13)*Math.min(1,q*4)*(q<.72?1:0))}cream.geometry.computeVertexNormals();b.add(cream);
+lid=new T.Group();lid.add(turn([[0,.34],[.95,.34,.03],[.95,.74,.1],[0,.76]],white));lid.add(turn([[.952,.36],[.962,.36],[.962,.4],[.952,.4]],chrome));b.add(lid);
+const l=label('Moisturise','Step 2',.932,.7,1.9,'#3a0a18');l.position.y=-.18;b.add(l)}
+{// sunscreen tube standing on its cap
+const b=add(),N=60,S=96,H=2.3,v=[],uv=[],ix=[];
+for(let j=0;j<=N;j++){const t=j/N,rx=.56+.1*t,rz=.56*(1-Math.pow(t,1.7))+.018;for(let i=0;i<=S;i++){const a=i/S*Math.PI*2;v.push(Math.sin(a)*rx,-.85+t*H,Math.cos(a)*rz);uv.push(i/S,t)}}
+for(let j=0;j<N;j++)for(let i=0;i<S;i++){const a=j*(S+1)+i,c=a+S+1;ix.push(a,a+1,c,a+1,c+1,c)}
+const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();
+const t=tex(2048,1330,(x,w,h)=>{x.fillStyle='#ff9d1c';x.fillRect(0,0,w,h);x.fillStyle='#fff3d6';x.beginPath();x.arc(w/2,h*.34,150,0,7);x.fill();x.fillStyle='#331800';x.textAlign='center';x.font=`800 150px ${F}`;x.fillText('Protect',w/2,h*.68);x.font=`500 54px ${F}`;x.fillText('Step 3',w/2,h*.75);x.fillStyle='rgba(0,0,0,.13)';for(let i=0;i<w;i+=16)x.fillRect(i,0,6,60)});
+const m=new T.Mesh(g,M('#fff',{map:t,roughness:.34,clearcoat:.7,side:T.DoubleSide}));m.rotation.y=Math.PI;b.add(m);
+b.add(turn([[0,-1.32],[.55,-1.32,.05],[.57,-.86,.04],[0,-.84]],white))}
+{// serum dropper
+const b=add();b.add(turn([[0,-1.05],[.55,-1.05,.12],[.55,.3,.26],[.19,.46,.05],[.19,.6],[0,.6]],glass('#a98be0',{attenuationDistance:.8})));
+b.add(turn([[0,-.96],[.46,-.96,.1],[.46,0],[0,0]],M('#8d68d6',{roughness:.15})));
+b.add(turn([[0,.5],[.25,.5,.03],[.25,.86,.04],[0,.88]],chrome));
+b.add(turn([[0,.86],[.17,.86,.03],[.15,1.3,.14],[0,1.42]],M('#16141c',{roughness:.5,clearcoat:.2})));
+const l=label('Serum','Optional',.563,.85,1.9,'#fff');l.position.y=-.42;b.add(l)}
+// floor shadows
+const st=tex(256,256,x=>{const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(.45,'rgba(0,0,0,.2)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,256,256)});
+const foot=[-1.3,-.62,-1.32,-1.05];
+objs.forEach((g,i)=>{const s=new T.Mesh(new T.PlaneGeometry(3.4,3.4),new T.MeshBasicMaterial({map:st,transparent:true,depthWrite:false}));s.rotation.x=-Math.PI/2;s.position.y=foot[i]-.03;g.add(s);g.userData.s=s});
+// droplets
+const drops=new T.InstancedMesh(new T.SphereGeometry(1,32,24),M('#fff',{roughness:.02,metalness:.15,transparent:true,opacity:.55}),26),D=[...Array(26)].map((_,i)=>{const q=k=>{const s=Math.sin(i*k)*43758.5;return s-Math.floor(s)};return{x:(q(12.9)-.5)*9,y:(q(78.2)-.5)*8,z:-1.5+q(37.7)*3.5,s:.03+q(91.3)**3*.17,p:q(5.1)*6}});scene.add(drops);const dm=new T.Object3D();
+const cols=['#e6ebee','#a9d6e8','#f5bccb','#ffc447','#d3c4f2'].map(c=>new T.Color(c));
+let W,H,mob;const size=()=>{W=innerWidth;H=r.domElement.clientHeight||innerHeight;mob=W<=760;r.setPixelRatio(Math.min(devicePixelRatio,mob?1.5:2));r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+const secs=[...document.querySelectorAll('.scene')],end=document.getElementById('routine');
+const vh=2*10*Math.tan(Math.PI/12);
+function key(i,k){const vw=vh*W/H;
+ if(k===0){const span=mob?vw*.88:Math.min(vw*.47,5.6),u=span/5.1,x=[-1.95,.0,1.6,-.9][i]*u,z=[0,.9,0,-1][i]*u;return{x:x+(mob?0:vw*.235),y:(mob?.05:-.25)*1-(1.32+foot[i])*u*0+(-1.32-foot[i])*u,z,s:u*.98,ry:[.02,-.08,-.12,.02][i],rx:0,rz:0}}
+ const f=k-1,big=mob?Math.min(.72,vw*.3):Math.min(1.3,vw*.14);
+ if(i===f)return{x:mob?0:vw*.23,y:(mob?vh*.2:-.05)+(i===1&&!mob?-.1:0),z:0,s:big*(i===1?1.12:1),ry:-.35,rx:i===1?.5:.1,rz:i===1?0:-.13};
+ return i<f?{x:mob?-1:vw*.1,y:vh*1.15,z:-1,s:big,ry:-3,rx:.5,rz:.5}:{x:mob?1:vw*.36,y:-vh*1.15,z:1,s:big,ry:2.6,rx:-.3,rz:-.5}}
+let cur=null,px=0,py=0,mx=0,my=0,spin=0,vel=0,drag=null;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/W-.5;my=e.clientY/H-.5}if(drag!==null){vel+=(e.clientX-drag)*.0012;drag=e.clientX}});
+addEventListener('pointerdown',e=>{if(!e.target.closest('a,button')&&e.button===0)drag=e.clientX});
+for(const n of['pointerup','pointercancel'])addEventListener(n,()=>drag=null);
+const ease=t=>t*t*(3-2*t),L=T.MathUtils.lerp;
+function prog(){const y=scrollY;for(let i=secs.length-1;i>=0;i--){const top=secs[i].offsetTop;if(y>=top||!i){if(i===secs.length-1)return i;const len=secs[i].offsetHeight,t=(y-top)/len;return i+ease(Math.min(1,Math.max(0,(t-.22)/.78)))}}return 0}
+function frame(ms){requestAnimationFrame(frame);if(end.getBoundingClientRect().top<=0)return;const t=calm?0:ms/1000,p=prog();cur=cur===null||calm?p:L(cur,p,.11);
+ px=L(px,mx,.06);py=L(py,my,.06);vel*=.93;spin+=vel;if(drag===null)spin-=Math.sin(spin)*.02;
+ const k=Math.min(3,Math.floor(cur)),f=cur-k;scene.background.lerpColors(cols[k],cols[k+1],f);
+ objs.forEach((g,i)=>{const a=key(i,k),b=key(i,k+1),u=g.userData,m=n=>L(a[n],b[n],f),hero=Math.max(0,1-cur);
+  g.position.set(m('x'),m('y')+(calm?0:Math.sin(t*1.1+i*1.7)*.05*(1-hero)),m('z'));g.scale.setScalar(m('s'));
+  const own=Math.max(0,1-Math.abs(cur-1-i));u.b.rotation.set(m('rx')+py*.25*own,m('ry')+spin+px*.7+(calm?0:Math.sin(t*.5+i)*.12)+(cur-1-i)*own*1.4,m('rz'));
+  u.s.material.opacity=hero;u.s.visible=hero>.01;g.visible=Math.abs(g.position.y)<vh});
+ const o=ease(Math.max(0,1-Math.abs(cur-2)*1.25));lid.position.set(o*.2,o*.32,-o*.8);lid.rotation.set(-o*.75,0,-o*.22);
+ D.forEach((d,i)=>{let y=d.y+cur*1.6*(1+d.z*.2)+t*.05;y=((y+4)%8+8)%8-4;dm.position.set(d.x*(mob?.4:1)+px*d.z*.4,y+Math.sin(t+d.p)*.06,d.z);dm.scale.setScalar(d.s);dm.updateMatrix();drops.setMatrixAt(i,dm.matrix)});drops.instanceMatrix.needsUpdate=true;
+ cam.position.x=px*.5;cam.position.y=.25-py*.35;cam.lookAt(0,0,0);r.render(scene,cam)}
+requestAnimationFrame(frame);
+</script></body></html>
