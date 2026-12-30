@@ -67,7 +67,21 @@ const R={oily:['A gel wash, a gel moisturiser and a light sunscreen. Add the ser
 const pick=s=>{document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));advice.textContent=R[s][0];out.innerHTML=R[s][1].map(card).join('')};
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>pick(b.dataset.s));pick('oily');
 </script>
-<script type="module">
+<style>
+.no3d #gl{display:none}.no3d .scene{min-height:0;background-repeat:no-repeat;background-position:right 4vw center;background-size:auto min(80vh,44vw)}
+.no3d #top{background-color:#e6ebee;background-image:url(hero.jpg)}
+.no3d #cleanse{background-color:#a9d6e9;background-image:url(cleanse.jpg)}
+.no3d #moisturise{background-color:#f5bccb;background-image:url(moisturise.jpg)}
+.no3d #protect{background-color:#ffc347;background-image:url(protect.jpg)}
+.no3d #serum{background-color:#d4c4f1;background-image:url(serum.jpg)}
+@media(max-width:760px){.no3d .scene{background-position:center 70px;background-size:auto min(48svh,100vw)}.no3d #top{background-position:center 42%}}
+</style>
+<script>
+const no3d=()=>document.body.classList.add('no3d');
+try{const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))no3d()}catch(e){no3d()}
+setTimeout(()=>{if(!window.ran3d)no3d()},9000);
+</script>
+<script type="module" onerror="no3d()">
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const r=new T.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true});
@@ -152,6 +166,6 @@ function frame(ms){requestAnimationFrame(frame);if(end.getBoundingClientRect().t
   u.s.material.opacity=hero;u.s.visible=hero>.01;g.visible=Math.abs(g.position.y)<vh});
  const o=ease(Math.max(0,1-Math.abs(cur-2)*1.25));lid.position.set(o*.2,o*.32,-o*.8);lid.rotation.set(-o*.75,0,-o*.22);
  D.forEach((d,i)=>{let y=d.y+cur*1.6*(1+d.z*.2)+t*.05;y=((y+4)%8+8)%8-4;dm.position.set(d.x*(mob?.4:1)+px*d.z*.4,y+Math.sin(t+d.p)*.06,d.z);dm.scale.setScalar(d.s);dm.updateMatrix();drops.setMatrixAt(i,dm.matrix)});drops.instanceMatrix.needsUpdate=true;
- cam.position.x=px*.5;cam.position.y=.25-py*.35;cam.lookAt(0,0,0);r.render(scene,cam)}
+ cam.position.x=px*.5;cam.position.y=.25-py*.35;cam.lookAt(0,0,0);r.render(scene,cam);if(!window.ran3d){window.ran3d=1;document.body.classList.remove('no3d')}}
 requestAnimationFrame(frame);
 </script></body></html>
